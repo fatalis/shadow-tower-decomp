@@ -5,6 +5,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -103,6 +104,7 @@ void menu_creature_book_draw_entry(void) {
 
     kind = sp->state.book.kinds[sp->scroll * 5 + sp->cursor];
     item = &sp->state.book.entries[kind];
+    KF_PORT_HOOK(menu_page_flip);
     if (pad_state.pressed & PAD_BUTTON_R1) {
         menu_second_page = 1;
     }

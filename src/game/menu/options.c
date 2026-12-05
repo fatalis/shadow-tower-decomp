@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
@@ -137,6 +138,7 @@ void menu_area_info_run(void) {
             }
         }
 
+        KF_PORT_HOOK(menu_page_flip);
         if (pad_state.pressed_repeat & PAD_BUTTON_L1) {
             pad_state.pressed_repeat = 0;
             area_info_list_shown = 0;

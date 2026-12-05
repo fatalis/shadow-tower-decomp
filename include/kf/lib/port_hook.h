@@ -16,6 +16,9 @@
  * input the PS1 had no device for (a mouse turning the view at the end of
  * player_update_look): it changes only what that input stands for, as the
  * controller's buttons do, and with no such input it changes nothing.
+ * menu_page_flip marks a screen whose only sideways input is its two pages,
+ * flipped by L1 and R1 (the area list, a creature's entry), so that a port's
+ * keyboard can flip them with its left and right keys too.
  *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
