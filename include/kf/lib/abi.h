@@ -74,6 +74,16 @@
 #define KF_PAST_END_ROW(a, b)
 
 /*
+ * A record retail indexes past its table's end, for a field it only compares
+ * (menu_equip_info_draw_slots tests the category of the left hand's and its
+ * reserve's item types, also when the slot is empty, 0xffff: on the PS1 the
+ * address wraps in RAM's mirror into ST.EXE's library .data, a zero byte in
+ * the image). A port, whose memory there is not the PS1's, reads a record of
+ * zeros. n is the table's length.
+ */
+#define KF_PAST_END_RECORD(table, i, n) ((table)[i])
+
+/*
  * One of the two display buffers (world_state.draw), by an index retail lets
  * leave 0..1: loading_screen_show runs before the first gfx_flip, while
  * world_state.frame is still gfx_init's 255, so it reads draw[255] and
