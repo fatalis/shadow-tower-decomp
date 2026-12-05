@@ -74,6 +74,7 @@
 #define KF_PAST_END_ROW(a, b)
 
 /*
+<<<<<<< HEAD
  * The address of a record retail forms past its table's end and never reads
  * through (effects_run points effects.def at &effects.defs[kind] for every
  * live effect; the kinds from 176 up, the drawn parts of creature spells,
@@ -83,5 +84,25 @@
  * read. n is the table's length.
  */
 #define KF_PAST_END_ADDRESS(table, i, n) (&(table)[i])
+=======
+ * A record retail indexes past its table's end, for a field it only compares
+ * (menu_equip_info_draw_slots tests the category of the left hand's and its
+ * reserve's item types, also when the slot is empty, 0xffff: on the PS1 the
+ * address wraps in RAM's mirror into ST.EXE's library .data, a zero byte in
+ * the image). A port, whose memory there is not the PS1's, reads a record of
+ * zeros. n is the table's length.
+ */
+#define KF_PAST_END_RECORD(table, i, n) ((table)[i])
+
+/*
+ * One of the two display buffers (world_state.draw), by an index retail lets
+ * leave 0..1: loading_screen_show runs before the first gfx_flip, while
+ * world_state.frame is still gfx_init's 255, so it reads draw[255] and
+ * draw[-254], bytes past and before the table that only feed the GPU the
+ * loading overlay's drawing area. A port, whose memory there holds something
+ * else, keeps the index in range.
+ */
+#define KF_DRAW_INDEX(i) (i)
+>>>>>>> origin/main
 
 #endif
