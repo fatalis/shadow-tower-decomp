@@ -5,6 +5,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/port_hook.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>
 #include <psyq/libc.h>
@@ -424,6 +425,8 @@ void player_update_look(void) {
             viewer.view_rot.vx = 3396;
         }
     }
+
+    KF_PORT_HOOK(player_update_look);
 }
 
 /* Walks the viewer from the held buttons: accelerates the walk velocity

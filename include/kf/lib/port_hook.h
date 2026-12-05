@@ -12,7 +12,10 @@
  *
  * A hook only observes: it never returns early, changes its arguments or
  * otherwise alters what the game does next, so the game behaves the same
- * with or without it.
+ * with or without it. The one exception is an input hook, where a port feeds
+ * input the PS1 had no device for (a mouse turning the view at the end of
+ * player_update_look): it changes only what that input stands for, as the
+ * controller's buttons do, and with no such input it changes nothing.
  *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
