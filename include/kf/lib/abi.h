@@ -74,6 +74,17 @@
 #define KF_PAST_END_ROW(a, b)
 
 /*
+<<<<<<< HEAD
+ * The address of a record retail forms past its table's end and never reads
+ * through (effects_run points effects.def at &effects.defs[kind] for every
+ * live effect; the kinds from 176 up, the drawn parts of creature spells,
+ * have no definition, so on the PS1 the address lands inside effects.slots,
+ * and only effect_emit reads effects.def, for kinds below 176). A port, whose
+ * records there are laid out differently, gets a record that nothing may
+ * read. n is the table's length.
+ */
+#define KF_PAST_END_ADDRESS(table, i, n) (&(table)[i])
+=======
  * A record retail indexes past its table's end, for a field it only compares
  * (menu_equip_info_draw_slots tests the category of the left hand's and its
  * reserve's item types, also when the slot is empty, 0xffff: on the PS1 the
@@ -92,5 +103,6 @@
  * else, keeps the index in range.
  */
 #define KF_DRAW_INDEX(i) (i)
+>>>>>>> origin/main
 
 #endif
