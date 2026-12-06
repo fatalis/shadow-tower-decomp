@@ -43,6 +43,17 @@
  * ground_item_pick_up's hold of a ground item, so that a port can name the
  * item while it is held. All three only observe.
  *
+ * The fix_* hooks are opt-in gameplay fixes a port offers as switches, off
+ * by default; with a switch off its hook changes nothing.
+ * fix_weapon_element, at the end of player_compute_derived_stats's weapon
+ * element loop, may write each element into its own slot of
+ * weapon_element_attack; fix_magic_attack_display, after the two magic
+ * attack figures (read only by the stats page), may set them as the damage
+ * code works them out; fix_focus_speed_magic (the magic gauge's refill in
+ * player_update_cast, before its clamp) and fix_focus_speed_weapon(&inc)
+ * (the weapon gauge's refill step in player_update_hand_action) may add the
+ * FOCUS and SPEED parts that the integer division leaves at 0.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.

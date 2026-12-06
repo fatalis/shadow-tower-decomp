@@ -9,6 +9,7 @@
 #include <sys/types.h>
 #include <stdarg.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <RAND.H>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -518,6 +519,7 @@ void player_update_cast(u8 hand) {
         if (viewer.magic_gauge_delay == 0) {
             viewer.magic_gauge += (viewer.attributes[8] / (viewer.attributes[8] + 1000) * rate + 36)
                                   << 1;
+            KF_PORT_HOOK(fix_focus_speed_magic);
             if (viewer.magic_gauge > 5120) {
                 viewer.magic_gauge = 5120;
             }
@@ -832,6 +834,7 @@ void player_update_hand_action(u8 hand) {
                 if (viewer.weapon_gauge_delay == 0) {
                     inc = 96;
                     inc += viewer.attributes[1] / (viewer.attributes[1] + 1000) * inc;
+                    KF_PORT_HOOK(fix_focus_speed_weapon, &inc);
                     if (viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE &&
                             viewer.action_timers.halves[1] >= 0) {
                         inc >>= 1;
