@@ -351,6 +351,7 @@ void menu_arrange_icons_draw(void) {
     RECT arrow = { 319, 110, 24, 16 };
     CVECTOR color = { 16, 48, 16, 0 };
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_ARRANGE_ICONS);
     gfx_begin_frame();
     sp->style[0].r = sp->style[4].r = 96;
     sp->style[0].g = sp->style[4].g = 96;

@@ -501,6 +501,7 @@ void menu_equip_info_draw(void) {
     RECT left = { 310, 119, 16, 8 };
     RECT right = { 630, 119, 16, 8 };
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_EQUIP_INFO);
     gfx_begin_frame();
     if (pad_state.pressed & PAD_BUTTON_R1) {
         menu_second_page = 1;

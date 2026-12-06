@@ -40,6 +40,7 @@ void menu_main_draw(void) {
     int kind;
     int n;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_MAIN);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
     sp->style[0].r = 72;
@@ -139,6 +140,7 @@ void menu_use_item_draw(void) {
 
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_USE_ITEM, id);
     gfx_begin_frame();
+    KF_PORT_HOOK(menu_screen, PORT_MENU_USE_ITEM);
     sp->style[0].r = sp->style[4].r = 72;
     sp->style[0].g = sp->style[4].g = 72;
     sp->style[0].b = sp->style[4].b = 72;
@@ -214,6 +216,7 @@ void menu_attribute_points_draw(void) {
     CVECTOR *left, *left_num, *right, *right_num;
     int i;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_SOUL_POD);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_SOUL_POD, sp->state.stats.selected);
@@ -397,6 +400,7 @@ void menu_area_info_draw(void) {
     int id;
     int level;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_AREA_INFO);
     gfx_begin_frame();
     if (area_info_blink < 16) {
         sp->blink_level = 8 - area_info_blink;
@@ -545,6 +549,7 @@ void menu_options_draw(void) {
     int i;
     int y;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_OPTIONS);
     gfx_begin_frame();
     y = 80;
     sp = MENU_SCRATCH;
@@ -636,6 +641,7 @@ void menu_button_config_draw(void) {
     int i;
     u16 *mask;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_BUTTON_CONFIG);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 72;
