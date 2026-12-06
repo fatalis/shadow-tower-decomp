@@ -20,6 +20,12 @@
  * flipped by L1 and R1 (the area list, a creature's entry), so that a port's
  * keyboard can flip them with its left and right keys too.
  *
+ * The other exception is examine_object, in player_examine as it reaches
+ * each table B entry: an opt-in port convenience (a door locked with a key
+ * the player carries) may first use that key as the item menu would, by
+ * calling the game's own item_use, so the object's state is what the menu
+ * would leave. With the convenience off it changes nothing.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.

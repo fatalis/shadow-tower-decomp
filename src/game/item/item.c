@@ -6,6 +6,7 @@
  * transitions).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -142,6 +143,7 @@ void player_examine(long *pos, SVECTOR *rot) {
     for (; (i = object_find_usable(i, &vis_lists)) != -1; i++) {
         b = &vis_table_b.entries[i];
         def = &vis_table_b.types[b->type];
+        KF_PORT_HOOK(examine_object, b);
         game_progress.item_use_result = 1;
         b->examined = 1;
         kind = def->kind;
