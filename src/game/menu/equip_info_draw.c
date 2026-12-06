@@ -440,6 +440,7 @@ void menu_equip_info_draw_magic(void) {
     DVECTOR pos = { 20, 152 };
     int row, col, bit;
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_RING_MAGIC, sp->choice_index);
     sp->style[0].cd |= 0x80;
     ui_draw_text(
             (u16 *)(sp->item_messages->text + sp->item_messages->offsets[512 + sp->choice_index]),
