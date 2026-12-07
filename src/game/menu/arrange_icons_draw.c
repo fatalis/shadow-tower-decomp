@@ -177,6 +177,7 @@ void menu_arrange_icons_draw_caption(void) {
         id = sp->state.grid.bag_ids[(sp->state.grid.bag_row + sp->cursor / 8) * 4 + column - 4];
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, id);
     sp->style[0].cd |= 0x80;
     if (id != -1) {
         ui_draw_text((u16 *)(sp->state.grid.messages->text + sp->state.grid.messages->offsets[id]),
@@ -266,6 +267,7 @@ void menu_arrange_icons_draw_details(void) {
         }
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, (short)none ? -1 : id);
     /* The flag is tested as a short (retail copies it to a temporary first). */
     if (!(short)none) {
         sp->tex_pos.vx = 640;

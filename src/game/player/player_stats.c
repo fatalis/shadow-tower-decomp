@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/core/memory.h>
 #include <game/core/data.h>
@@ -238,6 +239,7 @@ void player_compute_derived_stats(int apply) {
                 *p = 0;
             }
         }
+        KF_PORT_HOOK(fix_weapon_element);
     } else {
         viewer.weapon_attack[0] = viewer.weapon_attack[1] = viewer.weapon_attack[2] =
                 viewer.weapon_element_attack[0] = viewer.weapon_element_attack[1] =
@@ -259,6 +261,7 @@ void player_compute_derived_stats(int apply) {
     } else {
         viewer.magic_attack_left = 0;
     }
+    KF_PORT_HOOK(fix_magic_attack_display);
 
     viewer.armour_defence =
             viewer.physical_base + ((at->attributes_clamped[2] - at->recs[10].attributes[2]) >> 2);

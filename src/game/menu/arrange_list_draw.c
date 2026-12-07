@@ -81,6 +81,7 @@ void menu_arrange_list_draw_details(void) {
         }
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, none ? -1 : id);
     if (!none) {
         if (!cd_queue_busy()) {
             sp->tex_pos.vx = 640;
@@ -339,6 +340,9 @@ void menu_arrange_list_draw(void) {
     }
 
     if (sp->mode & 0x1) {
+        KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE,
+                ST.grid == 104 ? sp->state.grid.hand_ids[sp->state.grid.hand_row + sp->cursor]
+                               : sp->state.grid.bag_ids[sp->state.grid.bag_row + sp->cursor]);
         menu_arrange_list_draw_list(104);
         menu_arrange_list_draw_list(98);
     } else {

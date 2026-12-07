@@ -138,6 +138,7 @@ void menu_use_item_draw(void) {
     int i;
     int red, green;
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_USE_ITEM, id);
     gfx_begin_frame();
     KF_PORT_HOOK(menu_screen, PORT_MENU_USE_ITEM);
     sp->style[0].r = sp->style[4].r = 72;
@@ -218,6 +219,7 @@ void menu_attribute_points_draw(void) {
     KF_PORT_HOOK(menu_screen, PORT_MENU_SOUL_POD);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SOUL_POD, sp->state.stats.selected);
     sp->style[0].r = sp->style[4].r = 42;
     sp->style[0].g = sp->style[4].g = 42;
     sp->style[0].b = sp->style[4].b = 42;
