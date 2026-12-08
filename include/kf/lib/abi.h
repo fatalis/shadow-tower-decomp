@@ -44,7 +44,8 @@
  * A pointer retail reads through even when a caller passes NULL, for a value
  * nothing then uses: on the PS1 address 0 is kernel RAM and the read is
  * harmless (ui_draw_image's CLUT, which a 16-bit image does not use;
- * menu_use_item_draw passes none).
+ * menu_use_item_draw passes none; anim_node_command's parent record, for a
+ * parent key with no node).
  */
 #define KF_NULL_READ(p) (p)
 
@@ -103,5 +104,14 @@
  * else, keeps the index in range.
  */
 #define KF_DRAW_INDEX(i) (i)
+
+/*
+ * A pointer in a stack record that retail never sets and then writes through
+ * (anim_node_command's scratch node, for a command whose key has no node: a
+ * relative transform sets its record's relative_set, a parent command its
+ * parent). On the PS1 the writes land wherever the stack's leftover word
+ * points. A port points it at a record of its own that nothing reads.
+ */
+#define KF_UNSET_POINTER(p)
 
 #endif

@@ -4,6 +4,7 @@
  * The two images link byte-identical copies: ST.EXE compiles it as an object
  * of its own (st.anim_list), VS.EXE lists it in vs.anim_set.
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -151,6 +152,7 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
     node = anim_list_find_key(list, key);
     if (node == NULL) {
         node = &scratch_node;
+        KF_UNSET_POINTER(scratch_node.record);
         m = &scratch_matrix;
         sub = &scratch_sub;
     } else {
@@ -232,7 +234,8 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
         if (p[0] == 0 || p[0] == 0xffff) {
             node->record->parent = NULL;
         } else {
-            node->record->parent = anim_list_find_key(list, p[0])->record;
+            /* a parent key with no node: retail reads the record through NULL, from kernel RAM */
+            node->record->parent = KF_NULL_READ(anim_list_find_key(list, p[0]))->record;
         }
 
         break;
