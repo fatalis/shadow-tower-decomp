@@ -5,6 +5,7 @@
  * and {896, 0, 64, 256} instead of merging with them.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -122,6 +123,7 @@ void menu_equip_close(void) {
                     viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] != EQUIP_NONE) ||
             (equip_menu_saved_ids[5] != viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] &&
                     viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE)) {
+        KF_PORT_HOOK(menu_load);
         loading_screen_show();
     }
 

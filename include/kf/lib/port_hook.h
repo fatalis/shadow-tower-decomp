@@ -30,7 +30,8 @@
  *
  * menu_load marks the start of a pause-menu page's load (the arrange item
  * list and icons, the creature book and the equip info screens open and
- * close): it only observes; a port may hide the pictures of the load and
+ * close, and the equip screen's close when it reloads changed equipment):
+ * it only observes; a port may hide the pictures of the load and
  * stop pacing it to real time; the game runs the same.
  *
  * The other exception is examine_object, in player_examine as it reaches
