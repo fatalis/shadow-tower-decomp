@@ -40,6 +40,16 @@
  * calling the game's own item_use, so the object's state is what the menu
  * would leave. With the convenience off it changes nothing.
  *
+ * void_hall_loaded(&hall, &knight_scene, &lizard_beaten), at the end of
+ * the Void's map_restore_progress (src/maps/302_void/map.c), and
+ * void_hall_back(&hall), in its map_update_events after the last hall moves
+ * forward, also act: they pass the overlay's own words so that a port can
+ * fix the hall. The PS1 has no save point in the Void, so the area is never
+ * loaded with the player already in the hall; a port that saves anywhere
+ * may rebuild the words from the creatures killed there. The hall word has
+ * no floor, so walking back drives it ever lower; a port may hold it at 0.
+ * A port that leaves them alone changes nothing.
+ *
  * menu_focus(screen, id) marks what a menu screen shows in focus as it is
  * drawn (the equipment, shop, arrange, equip info, item use, attribute point
  * and creature book screens): `screen` is one of the port's PORT_FOCUS_*
