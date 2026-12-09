@@ -3,6 +3,7 @@
  * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
@@ -64,6 +65,7 @@ void map_restore_progress(void) {
     fdat_801ee478 = 0;
     fdat_801ee47c = 0;
     fdat_801ee480 = 0;
+    KF_PORT_HOOK(void_hall_loaded, &fdat_801ee470, &fdat_801ee474, &fdat_801ee478);
 }
 
 /*
@@ -93,6 +95,7 @@ void map_update_events(void) {
     if (viewer.position.vz < 264192) {
         map_shift_player_and_creatures(1);
         fdat_801ee470--;
+        KF_PORT_HOOK(void_hall_back, &fdat_801ee470);
     }
 
     if (e0->player_dist_xz >= 24576) {
