@@ -140,6 +140,7 @@ done:
     viewer.velocity.vx = vel.vx;
     viewer.velocity.vy = vel.vy;
     viewer.velocity.vz = vel.vz;
+    KF_PORT_HOOK(player_move, &vis_lists.position);
 }
 
 /* The coasting vertical offset player_update_motion halves each frame. */
