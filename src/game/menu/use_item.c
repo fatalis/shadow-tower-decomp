@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGPU.H>
@@ -212,6 +213,8 @@ int menu_use_item_run(void) {
             sp->state.page_list.entries[sp->state.page_list.count++] = i;
         }
     }
+
+    KF_PORT_HOOK(use_item_listed, sp->state.page_list.entries, sp->state.page_list.count);
 
     n = 5;
     if (sp->state.page_list.count < 5) {
